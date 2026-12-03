@@ -36,9 +36,9 @@ public class TorneoModel {
         con.query("UPDATE torneos SET "
                 + "nombre='"+torneo.getNombre()+"',"
                 + "club_id='"+torneo.getClub().getId()+"'," 
-                + "nivel="+torneo.getNivel()+","
+                + "fecha="+torneo.getFecha()+","
                 + "precio='"+torneo.getPrecio()+"',"
-                + "fecha='"+torneo.getFecha()+"'  "
+                + "nivel='"+torneo.getNivel()+"'  "
                 + "WHERE id ='"+torneo.getId()+"' ");
             return true;    
         } catch (Exception e) {

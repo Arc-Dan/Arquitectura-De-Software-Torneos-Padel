@@ -10,7 +10,6 @@ import java.util.ArrayList;
 import java.util.logging.Level;
 import java.util.logging.Logger;
 import mx.itson.torneospadel.entidades.Club;
-import mx.itson.torneospadel.entidades.Jugador;
 
 /**
  *
@@ -32,9 +31,29 @@ public class ClubModel {
     
     }
     
-    public void editar(){}
+    public boolean editar(Club club){
+        try {
+        con.query("UPDATE clubs SET "
+                + "nombre='"+club.getNombre()+"',"
+                + "direccion='"+club.getDireccion()+"'," 
+                + "ciudad='"+club.getCiudad()+"',"
+                + "telefono="+club.getTelefono()+"  "
+                + "WHERE telefono ='"+club.getTelefono()+"' ");
+            return true;    
+        } catch (Exception e) {
+            return false;
+        } 
+    }
     
-    public void eliminar(){}
+    public boolean eliminar(Club club){
+        try {
+          int r=con.query("DELETE FROM clubs where telefono ="+club.getTelefono());
+            System.out.println(r);
+          return true;
+        } catch (Exception e) {
+          return false;
+        } 
+    }
     
       public ArrayList<Club> listar(){ 
         ArrayList<Club> lista = new ArrayList<>(); 
@@ -49,7 +68,7 @@ public class ClubModel {
                 ));
             }
         } catch (SQLException ex) {
-            Logger.getLogger(JugadorModel.class.getName()).log(Level.SEVERE, null, ex);
+            Logger.getLogger(ClubModel.class.getName()).log(Level.SEVERE, null, ex);
         }        
         return lista;        
     }

@@ -19,14 +19,6 @@ private String telefono;
     public Club() {
     }
 
-    public int getId() {
-        return id;
-    }
-
-    public void setId(int id) {
-        this.id = id;
-    }
-
     public Club(String nombre, String direccion, String ciudad, String telefono) {
         this.nombre = nombre;
         this.direccion = direccion;
@@ -42,6 +34,13 @@ private String telefono;
         this.telefono = telefono;
     }
     
+        public int getId() {
+        return id;
+    }
+
+    public void setId(int id) {
+        this.id = id;
+    }
     
     
 

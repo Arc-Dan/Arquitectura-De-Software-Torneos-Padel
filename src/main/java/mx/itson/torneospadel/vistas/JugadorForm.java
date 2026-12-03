@@ -98,7 +98,7 @@ public class JugadorForm extends javax.swing.JDialog {
         tfCorreo.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
 
         jLabel4.setForeground(new java.awt.Color(102, 102, 102));
-        jLabel4.setText("correo");
+        jLabel4.setText("Correo");
 
         tfTelefono.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
 
@@ -208,7 +208,7 @@ public class JugadorForm extends javax.swing.JDialog {
             .addComponent(jPanel2, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
         );
 
-        btnGuardar.setIcon(new javax.swing.ImageIcon("C:\\Users\\alumnog\\Desktop\\arturo\\guardar.png")); // NOI18N
+        btnGuardar.setText("Guardar");
         btnGuardar.addMouseListener(new java.awt.event.MouseAdapter() {
             public void mouseClicked(java.awt.event.MouseEvent evt) {
                 btnGuardarMouseClicked(evt);
@@ -216,7 +216,7 @@ public class JugadorForm extends javax.swing.JDialog {
         });
         jMenuBar1.add(btnGuardar);
 
-        btnEliminar.setIcon(new javax.swing.ImageIcon("C:\\Users\\alumnog\\Desktop\\arturo\\borrar.png")); // NOI18N
+        btnEliminar.setText("Eliminar");
         btnEliminar.addMouseListener(new java.awt.event.MouseAdapter() {
             public void mouseClicked(java.awt.event.MouseEvent evt) {
                 btnEliminarMouseClicked(evt);
@@ -241,48 +241,37 @@ public class JugadorForm extends javax.swing.JDialog {
     }// </editor-fold>//GEN-END:initComponents
 
     private void btnGuardarMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_btnGuardarMouseClicked
-    
         Jugador jugador = new  Jugador(
-                tfNombre.getText(),
-                tfTelefono.getText(),
-                tfCorreo.getText(),
-                Integer.parseInt( tfNivel.getText() ),
-                tfCiudad.getText(),
-                Integer.parseInt( tfEdad.getText() )
+            tfNombre.getText(),
+            tfTelefono.getText(),
+            tfCorreo.getText(),
+            Integer.parseInt( tfNivel.getText() ),
+            tfCiudad.getText(),
+            Integer.parseInt( tfEdad.getText() )
         );
-        
-        if(this.jugador==null){ 
+
+        if(this.jugador==null){
             if( jugadorController.crear(jugador) ){
                 this.setVisible(false);
-            }else{ 
-                JOptionPane.showMessageDialog(this, "Error al algregar el jugador"); 
+            }else{
+                JOptionPane.showMessageDialog(this, "Error al algregar el jugador");
             }
-        }else{ 
-           if(jugadorController.editar(jugador)){
+        }else{
+            if(jugadorController.editar(jugador)){
                 this.setVisible(false);
-           }else{
-               JOptionPane.showMessageDialog(this, "Error al editar el jugador"); 
-           } 
+            }else{
+                JOptionPane.showMessageDialog(this, "Error al editar el jugador");
+            }
         }
-        
-        
-        
-        
-        
-        
     }//GEN-LAST:event_btnGuardarMouseClicked
 
     private void btnEliminarMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_btnEliminarMouseClicked
-     
-      if( jugadorController.eliminar(jugador) ){
-       JOptionPane.showMessageDialog(null, "Judagador eliminador correctamente");
-       this.setVisible(false);
-      }else{
-       JOptionPane.showMessageDialog(this, "Se presento un error al eliminar! x__X");
-      }
-        
-        
-        
+          if( jugadorController.eliminar(jugador) ){
+            JOptionPane.showMessageDialog(null, "Jugador eliminado correctamente");
+            this.setVisible(false);
+        }else{
+            JOptionPane.showMessageDialog(this, "Se presentó un error al eliminar");
+        }
     }//GEN-LAST:event_btnEliminarMouseClicked
 
     /**

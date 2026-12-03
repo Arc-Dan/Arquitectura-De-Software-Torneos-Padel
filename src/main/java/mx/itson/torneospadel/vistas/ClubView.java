@@ -38,7 +38,7 @@ public class ClubView extends javax.swing.JDialog {
        }); 
       } 
       //agregar modelo a la tabla
-      tblJugadores.setModel(model);
+      tblClubs.setModel(model);
     }
     
 
@@ -54,21 +54,21 @@ public class ClubView extends javax.swing.JDialog {
         jPanel1 = new javax.swing.JPanel();
         Clubs = new javax.swing.JLabel();
         jScrollPane1 = new javax.swing.JScrollPane();
-        tblJugadores = new javax.swing.JTable();
+        tblClubs = new javax.swing.JTable();
         jMenuBar1 = new javax.swing.JMenuBar();
         jMenu2 = new javax.swing.JMenu();
         btnEditar = new javax.swing.JMenu();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.DISPOSE_ON_CLOSE);
 
-        jPanel1.setBackground(new java.awt.Color(72, 236, 164));
+        jPanel1.setBackground(new java.awt.Color(204, 204, 204));
 
         Clubs.setFont(new java.awt.Font("Segoe UI", 1, 18)); // NOI18N
         Clubs.setForeground(new java.awt.Color(24, 24, 59));
         Clubs.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
         Clubs.setText("CLUBS");
 
-        tblJugadores.setModel(new javax.swing.table.DefaultTableModel(
+        tblClubs.setModel(new javax.swing.table.DefaultTableModel(
             new Object [][] {
                 {null, null, null, null},
                 {null, null, null, null},
@@ -79,12 +79,12 @@ public class ClubView extends javax.swing.JDialog {
                 "Title 1", "Title 2", "Title 3", "Title 4"
             }
         ));
-        tblJugadores.addMouseListener(new java.awt.event.MouseAdapter() {
+        tblClubs.addMouseListener(new java.awt.event.MouseAdapter() {
             public void mouseClicked(java.awt.event.MouseEvent evt) {
-                tblJugadoresMouseClicked(evt);
+                tblClubsMouseClicked(evt);
             }
         });
-        jScrollPane1.setViewportView(tblJugadores);
+        jScrollPane1.setViewportView(tblClubs);
 
         javax.swing.GroupLayout jPanel1Layout = new javax.swing.GroupLayout(jPanel1);
         jPanel1.setLayout(jPanel1Layout);
@@ -146,28 +146,25 @@ public class ClubView extends javax.swing.JDialog {
 
     private void jMenu2MouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_jMenu2MouseClicked
 
-        JugadorForm jugadorForm = new JugadorForm(null,true,null);
-        jugadorForm.setVisible(true);
+        ClubForm clubForm = new ClubForm(null,true,null);
+        clubForm.setVisible(true);
 
         this.llenarTabla();
-
-        // TODO add your handling code here:
     }//GEN-LAST:event_jMenu2MouseClicked
 
     private void btnEditarMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_btnEditarMouseClicked
         Club c = lista.get(clubSeleccionado );
-        System.out.println("Nombre: "+c.getNombre());
 
-       // JugadorForm jf = new JugadorForm(null, true, c);
-       // jf.setVisible(true);
+        ClubForm clubForm = new ClubForm(null,true,null);
+        clubForm.setVisible(true);
         llenarTabla();
     }//GEN-LAST:event_btnEditarMouseClicked
 
-    private void tblJugadoresMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_tblJugadoresMouseClicked
-        clubSeleccionado = tblJugadores.getSelectedRow();
+    private void tblClubsMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_tblClubsMouseClicked
+        clubSeleccionado = tblClubs.getSelectedRow();
         btnEditar.setVisible(true);
         System.out.println(clubSeleccionado);
-    }//GEN-LAST:event_tblJugadoresMouseClicked
+    }//GEN-LAST:event_tblClubsMouseClicked
 
     /**
      * @param args the command line arguments
@@ -221,6 +218,6 @@ public class ClubView extends javax.swing.JDialog {
     private javax.swing.JMenuBar jMenuBar1;
     private javax.swing.JPanel jPanel1;
     private javax.swing.JScrollPane jScrollPane1;
-    private javax.swing.JTable tblJugadores;
+    private javax.swing.JTable tblClubs;
     // End of variables declaration//GEN-END:variables
 }

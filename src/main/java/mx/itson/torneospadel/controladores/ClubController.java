@@ -10,11 +10,17 @@ public class ClubController {
     
     ClubModel modelo = new ClubModel();
     
-    public void crear(){}
+    public boolean crear(Club club){
+        return modelo.crear(club);
+    }
     
-    public void editar(){}
+    public boolean editar(Club club){
+        return modelo.editar(club);
+    }
     
-    public void eliminar(){}
+    public boolean eliminar(Club club){
+        return modelo.eliminar(club);
+    }
     
     public ArrayList<Club> listar(){
       return modelo.listar();
