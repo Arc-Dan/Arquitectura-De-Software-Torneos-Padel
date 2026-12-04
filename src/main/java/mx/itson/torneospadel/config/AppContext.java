@@ -20,6 +20,9 @@ public class AppContext {
     private static final ClubModel CLUB_MODEL =
             new ClubModel(CONEXION);
 
+    private static final UsuarioModel USUARIO_MODEL =
+        new UsuarioModel(CONEXION);
+    
     private static final JugadorModel JUGADOR_MODEL =
             new JugadorModel(CONEXION);
 
@@ -31,6 +34,9 @@ public class AppContext {
 
     private static final ClubController CLUB_CONTROLLER =
             new ClubController(CLUB_MODEL);
+    
+    private static final UsuarioController USUARIO_CONTROLLER =
+            new UsuarioController(USUARIO_MODEL);
 
     private static final JugadorController JUGADOR_CONTROLLER =
             new JugadorController(JUGADOR_MODEL);
@@ -40,6 +46,10 @@ public class AppContext {
 
     public static ClubController clubController() {
         return CLUB_CONTROLLER;
+    }
+    
+    public static UsuarioController usuarioController() {
+        return USUARIO_CONTROLLER;
     }
 
     public static JugadorController jugadorController() {

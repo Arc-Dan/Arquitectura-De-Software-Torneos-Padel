@@ -8,10 +8,8 @@ import java.util.ArrayList;
 import javax.swing.JOptionPane;
 import mx.itson.torneospadel.config.AppContext;
 import mx.itson.torneospadel.controladores.ClubController;
-import mx.itson.torneospadel.controladores.JugadorController;
 import mx.itson.torneospadel.controladores.TorneoController;
 import mx.itson.torneospadel.entidades.Club;
-import mx.itson.torneospadel.entidades.Jugador;
 import mx.itson.torneospadel.entidades.Torneo;
 
 /**
@@ -29,7 +27,7 @@ public class TorneoForm extends javax.swing.JDialog {
     private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(TorneoForm.class.getName());
    
     /**
-     * Creates new form JugadorEdit
+     * Creates new form
      */
     public TorneoForm(java.awt.Frame parent, boolean modal) {
         super(parent, modal);
@@ -40,6 +38,7 @@ public class TorneoForm extends javax.swing.JDialog {
         super(parent, modal);
         initComponents();
         this.torneo = torneo;
+        listaClubs = clubController.listar();
         if(torneo != null){
             System.out.println("FORM ID: " + torneo.getId());
         }
@@ -59,7 +58,6 @@ public class TorneoForm extends javax.swing.JDialog {
             tfFecha.setText(torneo.getFecha());
             tfNivel.setText(torneo.getNivel()+"");
             cbClub.setSelectedItem(torneo.getClub().getNombre());
-            //tfPrecio.setEnabled(false);
         }
     }
 

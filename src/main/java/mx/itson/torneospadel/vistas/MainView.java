@@ -4,17 +4,59 @@
  */
 package mx.itson.torneospadel.vistas;
 
+import javax.swing.JOptionPane;
+import javax.swing.JPasswordField;
+import mx.itson.torneospadel.config.AppContext;
+import mx.itson.torneospadel.controladores.UsuarioController;
+import mx.itson.torneospadel.entidades.Session;
+import mx.itson.torneospadel.entidades.Usuario;
+
 /**
  *
  * @author dag13
  */
 public class MainView extends javax.swing.JFrame {
-
+    UsuarioController usuarioController = AppContext.usuarioController();
     /**
      * Creates new form MainView
      */
     public MainView() {
         initComponents();
+        configurarEstadoInicial();
+        btnLogin.setVisible(false);
+    }
+    
+    private void mostrarMenuPrincipal() {
+        // Estado autenticado
+        lblBienvenida.setText("Bienvenido");
+        lblNombreCuenta.setVisible(false);
+        tfNombreCuenta.setVisible(false);
+
+        lblContrasenia.setVisible(false);
+        pfContrasenia.setVisible(false);
+
+        btnRegistrar.setVisible(false);
+        btnAceptar.setVisible(false);
+
+        btnClubs.setVisible(true);
+        btnJugadores.setVisible(true);
+        btnTorneos.setVisible(true);
+
+    }
+    
+    private void configurarEstadoInicial() {
+        // Sin sesión activa
+        lblBienvenida.setText("Iniciar sesión");
+        btnClubs.setVisible(false);
+        btnJugadores.setVisible(false);
+        btnTorneos.setVisible(false);
+
+        lblNombreCuenta.setVisible(true);
+        tfNombreCuenta.setVisible(true);
+
+        lblContrasenia.setVisible(true);
+        pfContrasenia.setVisible(true);
+
     }
 
     /**
@@ -27,21 +69,151 @@ public class MainView extends javax.swing.JFrame {
     private void initComponents() {
 
         jPanel1 = new javax.swing.JPanel();
+        lblBienvenida = new javax.swing.JLabel();
+        lblNombreCuenta = new javax.swing.JLabel();
+        lblContrasenia = new javax.swing.JLabel();
+        tfNombreCuenta = new javax.swing.JTextField();
+        pfContrasenia = new javax.swing.JPasswordField();
+        btnClubs = new javax.swing.JButton();
+        btnTorneos = new javax.swing.JButton();
+        btnJugadores = new javax.swing.JButton();
+        btnAceptar = new javax.swing.JButton();
+        jMenuBar1 = new javax.swing.JMenuBar();
+        btnRegistrar = new javax.swing.JMenu();
+        btnLogin = new javax.swing.JMenu();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
 
         jPanel1.setBackground(new java.awt.Color(204, 204, 204));
 
+        lblBienvenida.setFont(new java.awt.Font("Segoe UI", 1, 24)); // NOI18N
+        lblBienvenida.setForeground(new java.awt.Color(0, 0, 0));
+        lblBienvenida.setText("Iniciar sesión");
+
+        lblNombreCuenta.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
+        lblNombreCuenta.setForeground(new java.awt.Color(0, 0, 0));
+        lblNombreCuenta.setText("Nombre de cuenta");
+
+        lblContrasenia.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
+        lblContrasenia.setForeground(new java.awt.Color(0, 0, 0));
+        lblContrasenia.setText("Contraseña");
+
+        tfNombreCuenta.setBackground(new java.awt.Color(255, 255, 255));
+        tfNombreCuenta.setForeground(new java.awt.Color(0, 0, 0));
+
+        pfContrasenia.setBackground(new java.awt.Color(255, 255, 255));
+        pfContrasenia.setForeground(new java.awt.Color(0, 0, 0));
+
+        btnClubs.setBackground(new java.awt.Color(102, 102, 102));
+        btnClubs.setFont(new java.awt.Font("Segoe UI", 1, 12)); // NOI18N
+        btnClubs.setForeground(new java.awt.Color(255, 255, 255));
+        btnClubs.setText("Clubs");
+        btnClubs.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                btnClubsActionPerformed(evt);
+            }
+        });
+
+        btnTorneos.setBackground(new java.awt.Color(102, 102, 102));
+        btnTorneos.setFont(new java.awt.Font("Segoe UI", 1, 12)); // NOI18N
+        btnTorneos.setForeground(new java.awt.Color(255, 255, 255));
+        btnTorneos.setText("Torneos");
+        btnTorneos.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                btnTorneosActionPerformed(evt);
+            }
+        });
+
+        btnJugadores.setBackground(new java.awt.Color(102, 102, 102));
+        btnJugadores.setFont(new java.awt.Font("Segoe UI", 1, 12)); // NOI18N
+        btnJugadores.setForeground(new java.awt.Color(255, 255, 255));
+        btnJugadores.setText("Jugadores");
+        btnJugadores.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                btnJugadoresActionPerformed(evt);
+            }
+        });
+
+        btnAceptar.setBackground(new java.awt.Color(102, 102, 102));
+        btnAceptar.setForeground(new java.awt.Color(255, 255, 255));
+        btnAceptar.setText("Aceptar");
+        btnAceptar.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                btnAceptarActionPerformed(evt);
+            }
+        });
+
         javax.swing.GroupLayout jPanel1Layout = new javax.swing.GroupLayout(jPanel1);
         jPanel1.setLayout(jPanel1Layout);
         jPanel1Layout.setHorizontalGroup(
             jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGap(0, 555, Short.MAX_VALUE)
+            .addGroup(jPanel1Layout.createSequentialGroup()
+                .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addGroup(jPanel1Layout.createSequentialGroup()
+                        .addGap(112, 112, 112)
+                        .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
+                            .addComponent(lblContrasenia, javax.swing.GroupLayout.PREFERRED_SIZE, 116, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addComponent(tfNombreCuenta)
+                            .addComponent(lblNombreCuenta, javax.swing.GroupLayout.PREFERRED_SIZE, 151, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addComponent(pfContrasenia, javax.swing.GroupLayout.DEFAULT_SIZE, 185, Short.MAX_VALUE)
+                            .addGroup(jPanel1Layout.createSequentialGroup()
+                                .addGap(9, 9, 9)
+                                .addComponent(lblBienvenida, javax.swing.GroupLayout.PREFERRED_SIZE, 168, javax.swing.GroupLayout.PREFERRED_SIZE))))
+                    .addGroup(jPanel1Layout.createSequentialGroup()
+                        .addGap(127, 127, 127)
+                        .addComponent(btnClubs, javax.swing.GroupLayout.PREFERRED_SIZE, 121, javax.swing.GroupLayout.PREFERRED_SIZE))
+                    .addGroup(jPanel1Layout.createSequentialGroup()
+                        .addGap(126, 126, 126)
+                        .addComponent(btnJugadores, javax.swing.GroupLayout.PREFERRED_SIZE, 121, javax.swing.GroupLayout.PREFERRED_SIZE))
+                    .addGroup(jPanel1Layout.createSequentialGroup()
+                        .addGap(156, 156, 156)
+                        .addComponent(btnAceptar))
+                    .addGroup(jPanel1Layout.createSequentialGroup()
+                        .addGap(129, 129, 129)
+                        .addComponent(btnTorneos, javax.swing.GroupLayout.PREFERRED_SIZE, 121, javax.swing.GroupLayout.PREFERRED_SIZE)))
+                .addContainerGap(101, Short.MAX_VALUE))
         );
         jPanel1Layout.setVerticalGroup(
             jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGap(0, 300, Short.MAX_VALUE)
+            .addGroup(jPanel1Layout.createSequentialGroup()
+                .addGap(14, 14, 14)
+                .addComponent(lblBienvenida)
+                .addGap(24, 24, 24)
+                .addComponent(btnTorneos, javax.swing.GroupLayout.PREFERRED_SIZE, 29, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addComponent(lblNombreCuenta)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                .addComponent(tfNombreCuenta, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGap(10, 10, 10)
+                .addComponent(btnClubs, javax.swing.GroupLayout.PREFERRED_SIZE, 29, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addComponent(lblContrasenia)
+                .addGap(18, 18, 18)
+                .addComponent(pfContrasenia, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addComponent(btnJugadores, javax.swing.GroupLayout.PREFERRED_SIZE, 29, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGap(15, 15, 15)
+                .addComponent(btnAceptar)
+                .addContainerGap())
         );
+
+        btnRegistrar.setText("SignUp");
+        btnRegistrar.addMouseListener(new java.awt.event.MouseAdapter() {
+            public void mouseClicked(java.awt.event.MouseEvent evt) {
+                btnRegistrarMouseClicked(evt);
+            }
+        });
+        jMenuBar1.add(btnRegistrar);
+
+        btnLogin.setText("Login");
+        btnLogin.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                btnLoginActionPerformed(evt);
+            }
+        });
+        jMenuBar1.add(btnLogin);
+
+        setJMenuBar(jMenuBar1);
 
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
         getContentPane().setLayout(layout);
@@ -57,6 +229,118 @@ public class MainView extends javax.swing.JFrame {
         pack();
     }// </editor-fold>//GEN-END:initComponents
 
+    private void btnLoginActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnLoginActionPerformed
+        //TODO
+    }//GEN-LAST:event_btnLoginActionPerformed
+
+    private void btnRegistrarMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_btnRegistrarMouseClicked
+        String nombre = JOptionPane.showInputDialog(this, "Nombre de usuario:");
+
+        if(nombre == null){
+            return;
+        }
+
+        JPasswordField pf =
+                new JPasswordField();
+
+        int opcion =
+                JOptionPane.showConfirmDialog(
+                        this,
+                        pf,
+                        "Contraseña",
+                        JOptionPane.OK_CANCEL_OPTION
+                );
+
+        if(opcion != JOptionPane.OK_OPTION){
+            return;
+        }
+
+        String password =
+                String.valueOf(
+                        pf.getPassword()
+                );
+
+        boolean creado =
+                usuarioController.registrar(
+                        nombre,
+                        password
+                );
+
+        if(creado){
+
+            JOptionPane.showMessageDialog(
+                    this,
+                    "Usuario registrado correctamente"
+            );
+
+        }else{
+
+            JOptionPane.showMessageDialog(
+                    this,
+                    "No fue posible registrar el usuario"
+            );
+
+        }
+    }//GEN-LAST:event_btnRegistrarMouseClicked
+
+    private void btnClubsActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnClubsActionPerformed
+        ClubView form = new ClubView(this, true);
+
+        form.setVisible(true);
+    }//GEN-LAST:event_btnClubsActionPerformed
+
+    private void btnJugadoresActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnJugadoresActionPerformed
+        JugadorView form = new JugadorView(this, true);
+
+        form.setVisible(true);
+    }//GEN-LAST:event_btnJugadoresActionPerformed
+
+    private void btnTorneosActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnTorneosActionPerformed
+        TorneoView form = new TorneoView(this, true);
+
+        form.setVisible(true);
+    }//GEN-LAST:event_btnTorneosActionPerformed
+
+    private void btnAceptarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnAceptarActionPerformed
+        String nombre = tfNombreCuenta.getText();
+
+        String password =
+                String.valueOf(
+                        pfContrasenia.getPassword()
+                );
+
+        Usuario usuario =
+                usuarioController.login(
+                        nombre,
+                        password
+                );
+
+        if(usuario != null){
+
+            Session.login(usuario);
+
+            JOptionPane.showMessageDialog(
+                    this,
+                    "Bienvenido "
+                    + usuario.getNombre()
+                    + " ("
+                    + usuario.getRol()
+                    + ")"
+            );
+
+            mostrarMenuPrincipal();
+
+        }else{
+
+            JOptionPane.showMessageDialog(
+                    this,
+                    "Usuario o contraseña incorrectos"
+            );
+
+        }
+    }//GEN-LAST:event_btnAceptarActionPerformed
+
+    
     /**
      * @param args the command line arguments
      */
@@ -93,6 +377,18 @@ public class MainView extends javax.swing.JFrame {
     }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
+    private javax.swing.JButton btnAceptar;
+    private javax.swing.JButton btnClubs;
+    private javax.swing.JButton btnJugadores;
+    private javax.swing.JMenu btnLogin;
+    private javax.swing.JMenu btnRegistrar;
+    private javax.swing.JButton btnTorneos;
+    private javax.swing.JMenuBar jMenuBar1;
     private javax.swing.JPanel jPanel1;
+    private javax.swing.JLabel lblBienvenida;
+    private javax.swing.JLabel lblContrasenia;
+    private javax.swing.JLabel lblNombreCuenta;
+    private javax.swing.JPasswordField pfContrasenia;
+    private javax.swing.JTextField tfNombreCuenta;
     // End of variables declaration//GEN-END:variables
 }

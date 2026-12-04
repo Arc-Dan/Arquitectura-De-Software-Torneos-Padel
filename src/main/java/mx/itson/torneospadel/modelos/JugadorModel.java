@@ -4,8 +4,9 @@
  */
 package mx.itson.torneospadel.modelos;
 
-import java.sql.ResultSet;
+import java.sql.PreparedStatement;
 import java.sql.SQLException;
+import java.sql.ResultSet;
 import java.util.ArrayList;
 import java.util.logging.Level;
 import java.util.logging.Logger;
@@ -25,66 +26,115 @@ public class JugadorModel {
     } 
     
     public boolean crear(Jugador jugador){ 
+        String sql =
+                "INSERT INTO jugadores "
+                + "(nombre, correo, telefono, nivel, ciudad, edad) "
+                + "VALUES (?, ?, ?, ?, ?, ?)";
+
         try {
-            con.query("INSERT INTO jugadores(nombre,correo, telefono,nivel, ciudad,edad)"
-            + " values ('"+jugador.getNombre()+"','"+jugador.getCorreo()+"','"+jugador.getTelefono()+"','"+jugador.getNivel()+"','"+jugador.getCiudad()+"',"+jugador.getEdad()+")");
-     return true;
-        } catch (Exception e) { 
-     return false;       
-        } 
-    
+            PreparedStatement ps = con.getConnection()
+                       .prepareStatement(sql);
+
+            ps.setString(1, jugador.getNombre());
+            ps.setString(2, jugador.getCorreo());
+            ps.setString(3, jugador.getTelefono());
+            ps.setInt(4, jugador.getNivel());
+            ps.setString(5, jugador.getCiudad());
+            ps.setInt(6, jugador.getEdad());
+
+            return ps.executeUpdate() > 0;
+
+        } catch (SQLException e) {e.printStackTrace();
+        return false;
+        }
     }
     
     public boolean editar(Jugador jugador){
-        System.out.println("Jugador ID: "+jugador.getId());
+        String sql =
+                "UPDATE jugadores "
+                + "SET nombre=?, "
+                + "correo=?, "
+                + "telefono=?, "
+                + "nivel=?, "
+                + "ciudad=?, "
+                + "edad=? "
+                + "WHERE id=?";
+
         try {
-            con.query("UPDATE jugadores SET "
-                    + "nombre='"+jugador.getNombre()+"',"
-                    + "correo='"+jugador.getCorreo()+"'," 
-                    + "nivel="+jugador.getNivel()+","
-                    + "ciudad='"+jugador.getCiudad()+"',"
-                    + "edad="+jugador.getEdad()+"  "
-                    + "WHERE id ="+jugador.getId()+" ");
-                return true;    
-        } catch (Exception e) {
+            PreparedStatement ps = con.getConnection()
+                       .prepareStatement(sql);
+
+            ps.setString(1, jugador.getNombre());
+            ps.setString(2, jugador.getCorreo());
+            ps.setString(3, jugador.getTelefono());
+            ps.setInt(4, jugador.getNivel());
+            ps.setString(5, jugador.getCiudad());
+            ps.setInt(6, jugador.getEdad());
+            ps.setInt(7, jugador.getId());
+
+            return ps.executeUpdate() > 0;
+
+        } catch (SQLException e) {
+            e.printStackTrace();
             return false;
-        } 
+        }
     }
     
     public boolean eliminar(Jugador jugador){
+        String sql =
+                "DELETE FROM jugadores WHERE id=?";
+
         try {
-            int r=con.query("DELETE FROM jugadores where id ="+jugador.getId());
-            System.out.println(r);
-            return true;
-        } catch (Exception e) {
+            PreparedStatement ps = con.getConnection()
+                       .prepareStatement(sql);
+
+            ps.setInt(1, jugador.getId());
+
+            return ps.executeUpdate() > 0;
+
+        } catch (SQLException e) {
+            e.printStackTrace();
             return false;
         }
     }
     
     public ArrayList<Jugador> listar(){
-        //lista vacia de jugadores
         ArrayList<Jugador> lista = new ArrayList<>();
-        //resulset con los registros de jugadores que encontro en la DB
-        ResultSet rs = con.select( "SELECT * FROM jugadores");
-        
+
+        String sql = "SELECT * FROM jugadores";
+
         try {
-            while(rs.next()){
-                //por cada registro encontrado en la DB
-                //agrega un new Jugador a la lista vacia
-                lista.add(new Jugador(
+
+            PreparedStatement ps =
+                    con.getConnection()
+                       .prepareStatement(sql);
+
+            ResultSet rs = ps.executeQuery();
+
+            while (rs.next()) {
+
+                lista.add(
+                    new Jugador(
                         rs.getInt("id"),
                         rs.getString("nombre"),
-                        rs.getString("telefono"),
                         rs.getString("correo"),
+                        rs.getString("telefono"),
                         rs.getInt("nivel"),
                         rs.getString("ciudad"),
                         rs.getInt("edad")
-                ));
+                    )
+                );
             }
+
+            rs.close();
+            ps.close();
+
         } catch (SQLException ex) {
-            Logger.getLogger(JugadorModel.class.getName()).log(Level.SEVERE, null, ex);
-        }        
-        return lista;        
+            Logger.getLogger(ClubModel.class.getName())
+                    .log(Level.SEVERE, null, ex);
+        }
+
+        return lista;
     }
      
     public void ver(){}

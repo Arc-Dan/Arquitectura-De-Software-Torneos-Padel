@@ -41,7 +41,8 @@ public class ClubForm extends javax.swing.JDialog {
             lblNombreClub.setText(club.getNombre());
             tfNombre.setText(club.getNombre());
             tfTelefono.setText(club.getTelefono());
-            tfCiudad.setText(club.getCiudad()); 
+            tfCiudad.setText(club.getCiudad());
+            tfDireccion.setText(club.getDireccion());
             tfTelefono.setEnabled(false);
         }
     }
@@ -211,6 +212,7 @@ public class ClubForm extends javax.swing.JDialog {
             );
 
             if(clubController.crear(nuevoClub)){
+                JOptionPane.showMessageDialog(this,"Club agregado correctamente");
                 this.setVisible(false);
             }else{
                 JOptionPane.showMessageDialog(this,"Error al agregar el club");

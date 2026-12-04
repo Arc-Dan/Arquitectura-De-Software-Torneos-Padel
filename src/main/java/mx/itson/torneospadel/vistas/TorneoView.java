@@ -4,10 +4,8 @@ package mx.itson.torneospadel.vistas;
 import java.util.ArrayList;
 import javax.swing.table.DefaultTableModel;
 import mx.itson.torneospadel.config.AppContext;
-import mx.itson.torneospadel.controladores.ClubController; 
 import mx.itson.torneospadel.controladores.TorneoController;
-import mx.itson.torneospadel.entidades.Club;
-import mx.itson.torneospadel.entidades.Jugador;
+import mx.itson.torneospadel.entidades.Session;
 import mx.itson.torneospadel.entidades.Torneo;
 
  
@@ -24,6 +22,7 @@ public class TorneoView extends javax.swing.JDialog {
         
         this.llenarTabla();
         btnEditar.setVisible(false);
+        
     } 
     
     public void llenarTabla(){  
@@ -168,7 +167,9 @@ public class TorneoView extends javax.swing.JDialog {
 
     private void tblTorneosMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_tblTorneosMouseClicked
         torneoSeleccionado = tblTorneos.getSelectedRow();
-        btnEditar.setVisible(true);
+        if(Session.esAdmin()){
+            btnEditar.setVisible(true);
+        }
         System.out.println(torneoSeleccionado);
     }//GEN-LAST:event_tblTorneosMouseClicked
 

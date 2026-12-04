@@ -6,7 +6,7 @@ import javax.swing.table.DefaultTableModel;
 import mx.itson.torneospadel.config.AppContext;
 import mx.itson.torneospadel.controladores.ClubController; 
 import mx.itson.torneospadel.entidades.Club;
-import mx.itson.torneospadel.entidades.Jugador;
+import mx.itson.torneospadel.entidades.Session;
 
  
 public class ClubView extends javax.swing.JDialog {
@@ -22,6 +22,7 @@ public class ClubView extends javax.swing.JDialog {
         
         this.llenarTabla();
         btnEditar.setVisible(false);
+        
     } 
     
     public void llenarTabla(){  
@@ -157,14 +158,16 @@ public class ClubView extends javax.swing.JDialog {
     private void btnEditarMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_btnEditarMouseClicked
         Club c = lista.get(clubSeleccionado );
 
-        ClubForm clubForm = new ClubForm(null,true,null);
+        ClubForm clubForm = new ClubForm(null,true,c);
         clubForm.setVisible(true);
         llenarTabla();
     }//GEN-LAST:event_btnEditarMouseClicked
 
     private void tblClubsMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_tblClubsMouseClicked
         clubSeleccionado = tblClubs.getSelectedRow();
-        btnEditar.setVisible(true);
+        if(Session.esAdmin()){
+            btnEditar.setVisible(true);
+        }
         System.out.println(clubSeleccionado);
     }//GEN-LAST:event_tblClubsMouseClicked
 

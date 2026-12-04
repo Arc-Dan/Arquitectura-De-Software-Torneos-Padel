@@ -6,6 +6,7 @@ import javax.swing.table.DefaultTableModel;
 import mx.itson.torneospadel.config.AppContext;
 import mx.itson.torneospadel.controladores.JugadorController;
 import mx.itson.torneospadel.entidades.Jugador;
+import mx.itson.torneospadel.entidades.Session;
 
  
 public class JugadorView extends javax.swing.JDialog {
@@ -21,6 +22,7 @@ public class JugadorView extends javax.swing.JDialog {
         
         this.llenarTabla();
         btnEditar.setVisible(false);
+        
     } 
     
     public void llenarTabla(){  
@@ -165,7 +167,9 @@ public class JugadorView extends javax.swing.JDialog {
 
     private void tblJugadoresMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_tblJugadoresMouseClicked
         jugadaorSeleccionado = tblJugadores.getSelectedRow();
-        btnEditar.setVisible(true);
+        if(Session.esAdmin()){
+            btnEditar.setVisible(true);
+        }
         System.out.println(jugadaorSeleccionado);
     }//GEN-LAST:event_tblJugadoresMouseClicked
 

@@ -246,8 +246,8 @@ public class JugadorForm extends javax.swing.JDialog {
             //CREAR
             Jugador nuevoJugador = new Jugador(
                 tfNombre.getText(),
-                tfTelefono.getText(),
                 tfCorreo.getText(),
+                tfTelefono.getText(),
                 Integer.parseInt(tfNivel.getText()),
                 tfCiudad.getText(),
                 Integer.parseInt(tfEdad.getText())
@@ -261,8 +261,8 @@ public class JugadorForm extends javax.swing.JDialog {
             Jugador jugadorEditado = new Jugador(
                 this.jugador.getId(),
                 tfNombre.getText(),
-                tfTelefono.getText(),
                 tfCorreo.getText(),
+                tfTelefono.getText(),
                 Integer.parseInt(tfNivel.getText()),
                 tfCiudad.getText(),
                 Integer.parseInt(tfEdad.getText())

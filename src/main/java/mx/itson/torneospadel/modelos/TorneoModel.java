@@ -4,12 +4,12 @@
  */
 package mx.itson.torneospadel.modelos;
 
-import java.sql.ResultSet;
+import java.sql.PreparedStatement;
 import java.sql.SQLException;
+import java.sql.ResultSet;
 import java.util.ArrayList;
 import java.util.logging.Level;
 import java.util.logging.Logger;
-import mx.itson.torneospadel.controladores.ClubController;
 import mx.itson.torneospadel.entidades.Torneo;
 
 /**
@@ -27,76 +27,112 @@ public class TorneoModel {
     }
         
     public boolean crear(Torneo torneo){
+        String sql =
+                "INSERT INTO torneos "
+                + "(nombre, club_id, fecha, precio, nivel) "
+                + "VALUES (?, ?, ?, ?, ?)";
+
         try {
-            con.query("INSERT INTO torneos(nombre,club_id, fecha,precio, nivel)"
-            + " values ('"+torneo.getNombre()+"','"+torneo.getClub().getId()+"','"+torneo.getFecha()+"','"+torneo.getPrecio()+"','"+torneo.getNivel()+"')");
-     return true;
-        } catch (Exception e) { 
-     return false;       
+            PreparedStatement ps = con.getConnection()
+                       .prepareStatement(sql);
+
+            ps.setString(1, torneo.getNombre());
+            ps.setInt(2, torneo.getClub().getId());
+            ps.setString(3, torneo.getFecha());
+            ps.setDouble(4, torneo.getPrecio());
+            ps.setInt(5, torneo.getNivel());
+
+            return ps.executeUpdate() > 0;
+
+        } catch (SQLException e) {e.printStackTrace();
+        return false;
         }
     }
     
     public boolean editar(Torneo torneo){
+        String sql =
+                "UPDATE torneos "
+                + "SET nombre=?, "
+                + "club_id=?, "
+                + "fecha=?, "
+                + "precio=?, "
+                + "nivel=? "
+                + "WHERE id=?";
+
         try {
-            con.query("UPDATE torneos SET "
-                    + "nombre='"+torneo.getNombre()+"',"
-                    + "club_id="+torneo.getClub().getId()+"," 
-                    + "fecha='"+torneo.getFecha()+"',"
-                    + "precio="+torneo.getPrecio()+","
-                    + "nivel="+torneo.getNivel()+"  "
-                    + "WHERE id ="+torneo.getId()+" ");
-                return true;    
-        } catch (Exception e) {
+            PreparedStatement ps = con.getConnection()
+                       .prepareStatement(sql);
+
+            ps.setString(1, torneo.getNombre());
+            ps.setInt(2, torneo.getClub().getId());
+            ps.setString(3, torneo.getFecha());
+            ps.setDouble(4, torneo.getPrecio());
+            ps.setInt(5, torneo.getNivel());
+            ps.setInt(6, torneo.getId());
+
+            return ps.executeUpdate() > 0;
+
+        } catch (SQLException e) {
             e.printStackTrace();
             return false;
         }
-        /*
-        String sql =
-        "UPDATE torneos SET "
-        + "nombre='"+torneo.getNombre()+"',"
-        + "club_id="+torneo.getClub().getId()+","
-        + "fecha='"+torneo.getFecha()+"',"
-        + "precio="+torneo.getPrecio()+","
-        + "nivel="+torneo.getNivel()+" "
-        + "WHERE id="+torneo.getId();
-
-        System.out.println(sql);
-
-        int filas = con.query(sql);
-        System.out.println("ID torneo: " + torneo.getId());
-        System.out.println("Filas afectadas: " + con.query(sql));
-        */
     }
     
     public boolean eliminar(Torneo torneo){
+        String sql =
+                "DELETE FROM torneos WHERE id=?";
+
         try {
-          int r=con.query("DELETE FROM torneos where id ="+torneo.getId());
-            System.out.println(r);
-          return true;
-        } catch (Exception e) {
-          return false;
+            PreparedStatement ps = con.getConnection()
+                       .prepareStatement(sql);
+
+            ps.setInt(1, torneo.getId());
+
+            return ps.executeUpdate() > 0;
+
+        } catch (SQLException e) {
+            e.printStackTrace();
+            return false;
         }
     }
     
     public ArrayList<Torneo> listar(){ 
-            ArrayList<Torneo> lista = new ArrayList<>(); 
-            ResultSet rs = con.select( "SELECT * FROM torneos"); 
-            try {
-                while(rs.next()){ 
-                    lista.add(new Torneo(
-                            rs.getInt("id"),
-                            rs.getString("nombre"),
-                            clubModel.getForID( rs.getInt("club_id") ),
-                            rs.getString("fecha"),
-                            rs.getDouble("precio"),
-                            rs.getInt("nivel")
-                    ));
-                }
-            } catch (SQLException ex) {
-                Logger.getLogger(JugadorModel.class.getName()).log(Level.SEVERE, null, ex);
-            }        
-            return lista;        
+        ArrayList<Torneo> lista = new ArrayList<>();
+
+        String sql = "SELECT * FROM torneos";
+
+        try {
+
+            PreparedStatement ps =
+                    con.getConnection()
+                       .prepareStatement(sql);
+
+            ResultSet rs = ps.executeQuery();
+
+            while (rs.next()) {
+
+                lista.add(
+                    new Torneo(
+                        rs.getInt("id"),
+                        rs.getString("nombre"),
+                        clubModel.getForID(rs.getInt("club_id")),
+                        rs.getString("fecha"),
+                        rs.getDouble("precio"),
+                        rs.getInt("nivel")
+                    )
+                );
+            }
+
+            rs.close();
+            ps.close();
+
+        } catch (SQLException ex) {
+            Logger.getLogger(TorneoModel.class.getName())
+                    .log(Level.SEVERE, null, ex);
         }
+
+        return lista;
+    }
 
         public void ver(){}
     }
