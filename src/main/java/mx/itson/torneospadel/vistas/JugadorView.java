@@ -3,13 +3,15 @@ package mx.itson.torneospadel.vistas;
 
 import java.util.ArrayList;
 import javax.swing.table.DefaultTableModel;
+import mx.itson.torneospadel.config.AppContext;
 import mx.itson.torneospadel.controladores.JugadorController;
 import mx.itson.torneospadel.entidades.Jugador;
 
  
 public class JugadorView extends javax.swing.JDialog {
     
-    JugadorController  jugadorController = new JugadorController();
+    JugadorController jugadorController = AppContext.jugadorController();
+    
     ArrayList<Jugador> lista;
     int jugadaorSeleccionado;
     

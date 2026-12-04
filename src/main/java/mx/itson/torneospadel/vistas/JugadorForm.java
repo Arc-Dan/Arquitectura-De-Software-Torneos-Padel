@@ -5,6 +5,7 @@
 package mx.itson.torneospadel.vistas;
 
 import javax.swing.JOptionPane;
+import mx.itson.torneospadel.config.AppContext;
 import mx.itson.torneospadel.controladores.JugadorController;
 import mx.itson.torneospadel.entidades.Jugador;
 
@@ -14,7 +15,7 @@ import mx.itson.torneospadel.entidades.Jugador;
  */
 public class JugadorForm extends javax.swing.JDialog {
     
-    JugadorController  jugadorController = new JugadorController();
+    JugadorController jugadorController = AppContext.jugadorController();
     Jugador jugador;
     private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(JugadorForm.class.getName());
    

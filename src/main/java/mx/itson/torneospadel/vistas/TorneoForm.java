@@ -6,6 +6,7 @@ package mx.itson.torneospadel.vistas;
 
 import java.util.ArrayList;
 import javax.swing.JOptionPane;
+import mx.itson.torneospadel.config.AppContext;
 import mx.itson.torneospadel.controladores.ClubController;
 import mx.itson.torneospadel.controladores.JugadorController;
 import mx.itson.torneospadel.controladores.TorneoController;
@@ -19,9 +20,11 @@ import mx.itson.torneospadel.entidades.Torneo;
  */
 public class TorneoForm extends javax.swing.JDialog {
     
-    TorneoController  torneoController = new TorneoController();
+    TorneoController torneoController = AppContext.torneoController();
+    private ClubController clubController = AppContext.clubController();
+
+    private ArrayList<Club> listaClubs;
     Torneo torneo;
-    ArrayList<Club> listaClubs = new ClubController().listar();
 
     private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(TorneoForm.class.getName());
    

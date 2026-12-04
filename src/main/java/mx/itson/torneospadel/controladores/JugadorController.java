@@ -8,7 +8,12 @@ import mx.itson.torneospadel.modelos.JugadorModel;
  
 public class JugadorController {
     
-    JugadorModel modelo = new JugadorModel();
+    private JugadorModel modelo;
+
+    //Inyectar modelo
+    public JugadorController(JugadorModel modelo) {
+        this.modelo = modelo;
+    }
     
     public boolean crear(Jugador jugador){ 
        return modelo.crear(jugador); 

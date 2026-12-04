@@ -8,7 +8,12 @@ import mx.itson.torneospadel.modelos.ClubModel;
  
 public class ClubController {
     
-    ClubModel modelo = new ClubModel();
+    private ClubModel modelo;
+
+    //Inyectar modelo
+    public ClubController(ClubModel modelo) {
+        this.modelo = modelo;
+    }
     
     public boolean crear(Club club){
         return modelo.crear(club);

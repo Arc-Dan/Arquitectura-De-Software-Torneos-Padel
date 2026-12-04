@@ -17,8 +17,12 @@ import mx.itson.torneospadel.entidades.Club;
  */
 public class ClubModel {
     
-    Conexion con = new Conexion();
-    
+    private Conexion con;
+
+    // Inyectar Conexion
+    public ClubModel(Conexion con) {
+        this.con = con;
+    }    
     
     public boolean crear(Club club){ 
         try {

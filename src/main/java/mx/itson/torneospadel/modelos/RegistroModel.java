@@ -3,7 +3,12 @@ package mx.itson.torneospadel.modelos;
 
  
 public class RegistroModel {
-    Conexion con = new Conexion();
+    private Conexion con;
+
+    // Inyectar Conexion
+    public RegistroModel(Conexion con) {
+        this.con = con;
+    } 
     
     public void crear(){}
     

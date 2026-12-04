@@ -17,7 +17,12 @@ import mx.itson.torneospadel.entidades.Jugador;
  */
 public class JugadorModel {
   
-    Conexion con = new Conexion();
+    private Conexion con;
+
+    // Inyectar Conexion
+    public JugadorModel(Conexion con) {
+        this.con = con;
+    } 
     
     public boolean crear(Jugador jugador){ 
         try {
@@ -33,14 +38,14 @@ public class JugadorModel {
     public boolean editar(Jugador jugador){
         System.out.println("Jugador ID: "+jugador.getId());
         try {
-        con.query("UPDATE jugadores SET "
-                + "nombre='"+jugador.getNombre()+"',"
-                + "correo='"+jugador.getCorreo()+"'," 
-                + "nivel="+jugador.getNivel()+","
-                + "ciudad='"+jugador.getCiudad()+"',"
-                + "edad="+jugador.getEdad()+"  "
-                + "WHERE id ="+jugador.getId()+" ");
-            return true;    
+            con.query("UPDATE jugadores SET "
+                    + "nombre='"+jugador.getNombre()+"',"
+                    + "correo='"+jugador.getCorreo()+"'," 
+                    + "nivel="+jugador.getNivel()+","
+                    + "ciudad='"+jugador.getCiudad()+"',"
+                    + "edad="+jugador.getEdad()+"  "
+                    + "WHERE id ="+jugador.getId()+" ");
+                return true;    
         } catch (Exception e) {
             return false;
         } 
@@ -48,12 +53,12 @@ public class JugadorModel {
     
     public boolean eliminar(Jugador jugador){
         try {
-          int r=con.query("DELETE FROM jugadores where id ="+jugador.getId());
+            int r=con.query("DELETE FROM jugadores where id ="+jugador.getId());
             System.out.println(r);
-          return true;
+            return true;
         } catch (Exception e) {
-          return false;
-        } 
+            return false;
+        }
     }
     
     public ArrayList<Jugador> listar(){

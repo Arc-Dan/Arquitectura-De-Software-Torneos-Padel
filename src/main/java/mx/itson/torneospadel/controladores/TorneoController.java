@@ -6,7 +6,12 @@ import mx.itson.torneospadel.entidades.Torneo;
 import mx.itson.torneospadel.modelos.TorneoModel;
 
 public class TorneoController {
-    TorneoModel modelo = new TorneoModel();
+    private TorneoModel modelo;
+
+    //Inyectar modelo
+    public TorneoController(TorneoModel modelo) {
+        this.modelo = modelo;
+    }
     
     public boolean crear(Torneo torneo){
         return modelo.crear(torneo);

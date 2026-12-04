@@ -1,80 +1,84 @@
 package mx.itson.torneospadel.modelos;
 
 
-import java.sql.*; 
+import java.sql.Connection;
+import java.sql.DriverManager;
+import java.sql.ResultSet;
+import java.sql.SQLException;
+import java.sql.Statement;
 import java.util.logging.Level;
 import java.util.logging.Logger;
 
 
-public class Conexion{    
+public class Conexion{
+    
+    private static Conexion instancia;
+    
+    private final String usuario ="root";
+    private final String clave = "admin";
+    private final String url ="jdbc:mysql://localhost:3306/torneosPadel?useSSL=false&serverTimezone=UTC";
+    
+    private Connection con;
+    private Statement stmt;
+    private ResultSet rs;
 
-
-    String usuario ="root";
-    String clave="admin";
-    String url ="jdbc:mysql://localhost:3306/torneosPadel?useSSL=false&serverTimezone=UTC";
-    Connection con;
-    Statement stmt;
-    ResultSet rs;
-
-
-    public Conexion() {
-        try {
+    // Constructor privado para evitar usar: new Conexion()
+    private Conexion() {
+        try{
             Class.forName("com.mysql.cj.jdbc.Driver");
-        } catch (ClassNotFoundException ex) {
-            Logger.getLogger(Conexion.class.getName()).log(Level.SEVERE, null, ex);
-        }
-        
-        try {
+
             con = DriverManager.getConnection(url,usuario,clave);
-            stmt = con.createStatement(); 
-        
-        
-        } catch (SQLException ex) {
-            Logger.getLogger(Conexion.class.getName()).log(Level.SEVERE, null, ex);
+
+            stmt = con.createStatement();
+
+        }catch(ClassNotFoundException | SQLException ex){
+            Logger.getLogger(Conexion.class.getName())
+                    .log(Level.SEVERE, null, ex);
         }
     }
-    
-    
-    public  int    query(String consulta){
-        try {
-           return stmt.executeUpdate(consulta);
-        } catch (SQLException ex) {
-            Logger.getLogger(Conexion.class.getName()).log(Level.SEVERE, null, ex);
-        return 0;
+
+    // Obtiene la única instancia del sistema
+    public static Conexion getInstance() {
+
+        if (instancia == null) {
+            instancia = new Conexion();
         }
+
+        return instancia;
+
     }
-    
-    public  ResultSet   select(String consulta){
+
+    public int query(String consulta) {
+
         try {
+
+            return stmt.executeUpdate(consulta);
+
+        } catch (SQLException ex) {
+
+            Logger.getLogger(Conexion.class.getName())
+                    .log(Level.SEVERE, null, ex);
+
+            return 0;
+
+        }
+
+    }
+
+    public ResultSet select(String consulta) {
+
+        try {
+
             rs = stmt.executeQuery(consulta);
-           
+
         } catch (SQLException ex) {
-            Logger.getLogger(Conexion.class.getName()).log(Level.SEVERE, null, ex);
+
+            Logger.getLogger(Conexion.class.getName())
+                    .log(Level.SEVERE, null, ex);
+
         }
-        return  rs;
+
+        return rs;
+
     }
-  
-       
-  public static void main(String[] args){  
-     
-            Conexion test = new Conexion();
-            
-          //  test.insert("INSERT INTO tecnicos (nombre, apellido, telefono,correo, contrasena) VALUES ('t2', 't', '67777', '3434d77', '123');");
-       
-            test.query("INSERT INTO jugadores(nombre,correo, telefono,nivel, ciudad,edad)"
-                    + " values ('caro','caro@gmail.com','62214785475','6','obregon',30)");
-           
-            ResultSet rs = test.select( "SELECT * FROM jugadores");
-       try {      
-            while(rs.next()){
-                System.out.println(rs.getString("id")+" "+rs.getString("nombre"));
-            }
-        } catch (SQLException ex) {
-            Logger.getLogger(Conexion.class.getName()).log(Level.SEVERE, null, ex);
-        }
-  
-  } 
-     
-    
-    
 }

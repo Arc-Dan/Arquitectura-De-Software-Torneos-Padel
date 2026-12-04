@@ -3,6 +3,7 @@ package mx.itson.torneospadel.vistas;
 
 import java.util.ArrayList;
 import javax.swing.table.DefaultTableModel;
+import mx.itson.torneospadel.config.AppContext;
 import mx.itson.torneospadel.controladores.ClubController; 
 import mx.itson.torneospadel.controladores.TorneoController;
 import mx.itson.torneospadel.entidades.Club;
@@ -12,7 +13,8 @@ import mx.itson.torneospadel.entidades.Torneo;
  
 public class TorneoView extends javax.swing.JDialog {
     
-    TorneoController  torneoController = new TorneoController();
+    TorneoController torneoController = AppContext.torneoController();
+
     ArrayList<Torneo> lista;
     int torneoSeleccionado;
     

@@ -10,7 +10,6 @@ import java.util.ArrayList;
 import java.util.logging.Level;
 import java.util.logging.Logger;
 import mx.itson.torneospadel.controladores.ClubController;
-import mx.itson.torneospadel.entidades.Club;
 import mx.itson.torneospadel.entidades.Torneo;
 
 /**
@@ -18,9 +17,15 @@ import mx.itson.torneospadel.entidades.Torneo;
  * @author alumnog
  */
 public class TorneoModel {
-    Conexion con = new Conexion();
-    ClubController clubController = new ClubController();
+    private Conexion con;
+    private ClubModel clubModel;
     
+    // Inyectar Conexion
+    public TorneoModel(Conexion con, ClubModel clubModel) {
+        this.con = con;
+        this.clubModel = clubModel;
+    }
+        
     public boolean crear(Torneo torneo){
         try {
             con.query("INSERT INTO torneos(nombre,club_id, fecha,precio, nivel)"
@@ -32,6 +37,20 @@ public class TorneoModel {
     }
     
     public boolean editar(Torneo torneo){
+        try {
+            con.query("UPDATE torneos SET "
+                    + "nombre='"+torneo.getNombre()+"',"
+                    + "club_id="+torneo.getClub().getId()+"," 
+                    + "fecha='"+torneo.getFecha()+"',"
+                    + "precio="+torneo.getPrecio()+","
+                    + "nivel="+torneo.getNivel()+"  "
+                    + "WHERE id ="+torneo.getId()+" ");
+                return true;    
+        } catch (Exception e) {
+            e.printStackTrace();
+            return false;
+        }
+        /*
         String sql =
         "UPDATE torneos SET "
         + "nombre='"+torneo.getNombre()+"',"
@@ -46,20 +65,7 @@ public class TorneoModel {
         int filas = con.query(sql);
         System.out.println("ID torneo: " + torneo.getId());
         System.out.println("Filas afectadas: " + con.query(sql));
-        
-        try {
-        con.query("UPDATE torneos SET "
-                + "nombre='"+torneo.getNombre()+"',"
-                + "club_id="+torneo.getClub().getId()+"," 
-                + "fecha='"+torneo.getFecha()+"',"
-                + "precio="+torneo.getPrecio()+","
-                + "nivel="+torneo.getNivel()+"  "
-                + "WHERE id ="+torneo.getId()+" ");
-            return true;    
-        } catch (Exception e) {
-            e.printStackTrace();
-            return false;
-        }
+        */
     }
     
     public boolean eliminar(Torneo torneo){
@@ -80,7 +86,7 @@ public class TorneoModel {
                     lista.add(new Torneo(
                             rs.getInt("id"),
                             rs.getString("nombre"),
-                            clubController.getForID( rs.getInt("club_id") ),
+                            clubModel.getForID( rs.getInt("club_id") ),
                             rs.getString("fecha"),
                             rs.getDouble("precio"),
                             rs.getInt("nivel")
