@@ -6,7 +6,7 @@ import javax.swing.table.DefaultTableModel;
 import mx.itson.torneospadel.config.AppContext;
 import mx.itson.torneospadel.controladores.JugadorController;
 import mx.itson.torneospadel.entidades.Jugador;
-import mx.itson.torneospadel.entidades.Session;
+import mx.itson.torneospadel.seguridad.Session;
 
  
 public class JugadorView extends javax.swing.JDialog {

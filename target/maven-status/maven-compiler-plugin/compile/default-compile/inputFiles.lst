@@ -1,4 +1,3 @@
-C:\Users\dag13\OneDrive\Documentos\NetBeansProjects\ProyectoTorneosPadel\src\main\java\mx\itson\torneospadel\asets\JugadorTableModel.java
 C:\Users\dag13\OneDrive\Documentos\NetBeansProjects\ProyectoTorneosPadel\src\main\java\mx\itson\torneospadel\config\AppContext.java
 C:\Users\dag13\OneDrive\Documentos\NetBeansProjects\ProyectoTorneosPadel\src\main\java\mx\itson\torneospadel\controladores\ClubController.java
 C:\Users\dag13\OneDrive\Documentos\NetBeansProjects\ProyectoTorneosPadel\src\main\java\mx\itson\torneospadel\controladores\JugadorController.java
@@ -8,7 +7,6 @@ C:\Users\dag13\OneDrive\Documentos\NetBeansProjects\ProyectoTorneosPadel\src\mai
 C:\Users\dag13\OneDrive\Documentos\NetBeansProjects\ProyectoTorneosPadel\src\main\java\mx\itson\torneospadel\entidades\Club.java
 C:\Users\dag13\OneDrive\Documentos\NetBeansProjects\ProyectoTorneosPadel\src\main\java\mx\itson\torneospadel\entidades\Jugador.java
 C:\Users\dag13\OneDrive\Documentos\NetBeansProjects\ProyectoTorneosPadel\src\main\java\mx\itson\torneospadel\entidades\Registro.java
-C:\Users\dag13\OneDrive\Documentos\NetBeansProjects\ProyectoTorneosPadel\src\main\java\mx\itson\torneospadel\entidades\Session.java
 C:\Users\dag13\OneDrive\Documentos\NetBeansProjects\ProyectoTorneosPadel\src\main\java\mx\itson\torneospadel\entidades\Torneo.java
 C:\Users\dag13\OneDrive\Documentos\NetBeansProjects\ProyectoTorneosPadel\src\main\java\mx\itson\torneospadel\entidades\Usuario.java
 C:\Users\dag13\OneDrive\Documentos\NetBeansProjects\ProyectoTorneosPadel\src\main\java\mx\itson\torneospadel\modelos\ClubModel.java
@@ -17,7 +15,7 @@ C:\Users\dag13\OneDrive\Documentos\NetBeansProjects\ProyectoTorneosPadel\src\mai
 C:\Users\dag13\OneDrive\Documentos\NetBeansProjects\ProyectoTorneosPadel\src\main\java\mx\itson\torneospadel\modelos\RegistroModel.java
 C:\Users\dag13\OneDrive\Documentos\NetBeansProjects\ProyectoTorneosPadel\src\main\java\mx\itson\torneospadel\modelos\TorneoModel.java
 C:\Users\dag13\OneDrive\Documentos\NetBeansProjects\ProyectoTorneosPadel\src\main\java\mx\itson\torneospadel\modelos\UsuarioModel.java
-C:\Users\dag13\OneDrive\Documentos\NetBeansProjects\ProyectoTorneosPadel\src\main\java\mx\itson\torneospadel\TorneosPadel.java
+C:\Users\dag13\OneDrive\Documentos\NetBeansProjects\ProyectoTorneosPadel\src\main\java\mx\itson\torneospadel\seguridad\Session.java
 C:\Users\dag13\OneDrive\Documentos\NetBeansProjects\ProyectoTorneosPadel\src\main\java\mx\itson\torneospadel\utils\PasswordUtil.java
 C:\Users\dag13\OneDrive\Documentos\NetBeansProjects\ProyectoTorneosPadel\src\main\java\mx\itson\torneospadel\vistas\ClubForm.java
 C:\Users\dag13\OneDrive\Documentos\NetBeansProjects\ProyectoTorneosPadel\src\main\java\mx\itson\torneospadel\vistas\ClubView.java

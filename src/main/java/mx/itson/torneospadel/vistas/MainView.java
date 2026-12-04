@@ -8,7 +8,7 @@ import javax.swing.JOptionPane;
 import javax.swing.JPasswordField;
 import mx.itson.torneospadel.config.AppContext;
 import mx.itson.torneospadel.controladores.UsuarioController;
-import mx.itson.torneospadel.entidades.Session;
+import mx.itson.torneospadel.seguridad.Session;
 import mx.itson.torneospadel.entidades.Usuario;
 
 /**

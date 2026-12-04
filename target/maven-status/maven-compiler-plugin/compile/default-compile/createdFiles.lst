@@ -22,7 +22,6 @@ mx\itson\torneospadel\entidades\Jugador.class
 mx\itson\torneospadel\entidades\Club.class
 mx\itson\torneospadel\vistas\ClubForm$3.class
 mx\itson\torneospadel\vistas\JugadorForm$3$1.class
-mx\itson\torneospadel\entidades\Session.class
 mx\itson\torneospadel\modelos\JugadorModel.class
 mx\itson\torneospadel\vistas\MainView$5.class
 mx\itson\torneospadel\vistas\TorneoView$4.class
@@ -40,7 +39,6 @@ mx\itson\torneospadel\modelos\TorneoModel.class
 mx\itson\torneospadel\vistas\ClubView.class
 mx\itson\torneospadel\vistas\JugadorView$2.class
 mx\itson\torneospadel\utils\PasswordUtil.class
-mx\itson\torneospadel\asets\JugadorTableModel.class
 mx\itson\torneospadel\vistas\TorneoView$3.class
 mx\itson\torneospadel\vistas\JugadorForm$1.class
 mx\itson\torneospadel\vistas\MainView$6.class
@@ -51,8 +49,8 @@ mx\itson\torneospadel\controladores\ClubController.class
 mx\itson\torneospadel\controladores\JugadorController.class
 mx\itson\torneospadel\vistas\JugadorForm$2.class
 mx\itson\torneospadel\vistas\TorneoForm$2.class
-mx\itson\torneospadel\TorneosPadel.class
 mx\itson\torneospadel\vistas\TorneoForm$3$1.class
+mx\itson\torneospadel\seguridad\Session.class
 mx\itson\torneospadel\vistas\ClubView$4.class
 mx\itson\torneospadel\vistas\ClubForm$1.class
 mx\itson\torneospadel\vistas\TorneoView$2.class

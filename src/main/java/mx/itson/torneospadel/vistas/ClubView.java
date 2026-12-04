@@ -6,7 +6,7 @@ import javax.swing.table.DefaultTableModel;
 import mx.itson.torneospadel.config.AppContext;
 import mx.itson.torneospadel.controladores.ClubController; 
 import mx.itson.torneospadel.entidades.Club;
-import mx.itson.torneospadel.entidades.Session;
+import mx.itson.torneospadel.seguridad.Session;
 
  
 public class ClubView extends javax.swing.JDialog {
