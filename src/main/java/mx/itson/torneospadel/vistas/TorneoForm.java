@@ -37,6 +37,9 @@ public class TorneoForm extends javax.swing.JDialog {
         super(parent, modal);
         initComponents();
         this.torneo = torneo;
+        if(torneo != null){
+            System.out.println("FORM ID: " + torneo.getId());
+        }
         
         for(Club c: listaClubs){
             cbClub.addItem(c.getNombre());
@@ -232,38 +235,58 @@ public class TorneoForm extends javax.swing.JDialog {
     }// </editor-fold>//GEN-END:initComponents
 
     private void btnGuardarMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_btnGuardarMouseClicked
-        Club clubSeleccionado = null;
-        for(Club c : listaClubs){
-            if(c.getNombre().equals(cbClub.getSelectedItem()+"")){
-                clubSeleccionado = c;
-            }
+    Club clubSeleccionado = null;
+
+    for (Club c : listaClubs) {
+        if (c.getNombre().equals(cbClub.getSelectedItem() + "")) {
+            clubSeleccionado = c;
+            break;
         }
-        
-        Torneo torneo = new  Torneo(
+    }
+
+    if (this.torneo == null) {
+
+        // CREAR
+        Torneo nuevoTorneo = new Torneo(
                 tfNombre.getText(),
                 clubSeleccionado,
                 tfFecha.getText(),
-                Double.parseDouble( tfPrecio.getText() ),
-                Integer.parseInt( tfNivel.getText() )
+                Double.parseDouble(tfPrecio.getText()),
+                Integer.parseInt(tfNivel.getText())
         );
-        
-        if(this.torneo==null){ 
-            if( torneoController.crear(torneo) ){
-                this.setVisible(false);
-            }else{ 
-                JOptionPane.showMessageDialog(this, "Error al algregar el jugador"); 
-            }
-        }else{ 
-           if(torneoController.editar(torneo)){
-                this.setVisible(false);
-           }else{
-               JOptionPane.showMessageDialog(this, "Error al editar el jugador"); 
-           } 
+
+        if (torneoController.crear(nuevoTorneo)) {
+
+            JOptionPane.showMessageDialog(this,"Torneo agregado correctamente");
+            this.setVisible(false);
+        } else {
+            JOptionPane.showMessageDialog(this,"Error al agregar el torneo"
+            );
+        }
+
+    } else {
+        // EDITAR
+        Torneo torneoEditado = new Torneo(
+                this.torneo.getId(),
+                tfNombre.getText(),
+                clubSeleccionado,
+                tfFecha.getText(),
+                Double.parseDouble(tfPrecio.getText()),
+                Integer.parseInt(tfNivel.getText())
+        );
+
+        if (torneoController.editar(torneoEditado)) {
+            JOptionPane.showMessageDialog(this,"Torneo actualizado correctamente");
+            this.setVisible(false);
+        }else{
+            JOptionPane.showMessageDialog(this,"Error al editar el torneo");
+
+        }
         }    }//GEN-LAST:event_btnGuardarMouseClicked
 
     private void btnEliminarMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_btnEliminarMouseClicked
       if( torneoController.eliminar(torneo) ){
-       JOptionPane.showMessageDialog(null, "Torneo eliminador correctamente");
+       JOptionPane.showMessageDialog(null, "Torneo eliminado correctamente");
        this.setVisible(false);
       }else{
        JOptionPane.showMessageDialog(this, "Se presento un error al eliminar");

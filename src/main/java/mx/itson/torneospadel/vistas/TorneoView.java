@@ -153,16 +153,14 @@ public class TorneoView extends javax.swing.JDialog {
         form.setVisible(true);
 
         this.llenarTabla();
-
-        // TODO add your handling code here:
     }//GEN-LAST:event_btnAgregarMouseClicked
 
     private void btnEditarMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_btnEditarMouseClicked
         Torneo t = lista.get(torneoSeleccionado );
-        System.out.println("Nombre: "+t.getNombre());
-
-       TorneoForm form = new TorneoForm(null, true, t);
-       form.setVisible(true);
+        System.out.println("VIEW ID: " + t.getId());
+        
+        TorneoForm form = new TorneoForm(null, true, t);
+        form.setVisible(true);
         llenarTabla();
     }//GEN-LAST:event_btnEditarMouseClicked
 

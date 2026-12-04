@@ -200,24 +200,32 @@ public class ClubForm extends javax.swing.JDialog {
     }// </editor-fold>//GEN-END:initComponents
 
     private void btnGuardarMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_btnGuardarMouseClicked
-        Club club = new  Club(
-            tfNombre.getText(),
-            tfDireccion.getText(),
-            tfCiudad.getText(),
-            tfTelefono.getText()
-        );
+        if(this.club == null){
+            Club nuevoClub = new Club(
+                tfNombre.getText(),
+                tfDireccion.getText(),
+                tfCiudad.getText(),
+                tfTelefono.getText()
+            );
 
-        if(this.club==null){
-            if( clubController.crear(club) ){
+            if(clubController.crear(nuevoClub)){
                 this.setVisible(false);
             }else{
-                JOptionPane.showMessageDialog(this, "Error al algregar el club");
+                JOptionPane.showMessageDialog(this,"Error al agregar el club");
             }
         }else{
-            if(clubController.editar(club)){
+            Club clubEditado = new Club(
+                this.club.getId(),
+                tfNombre.getText(),
+                tfDireccion.getText(),
+                tfCiudad.getText(),
+                tfTelefono.getText()
+            );
+
+            if(clubController.editar(clubEditado)){
                 this.setVisible(false);
             }else{
-                JOptionPane.showMessageDialog(this, "Error al editar el club");
+                JOptionPane.showMessageDialog(this,"Error al editar el club");
             }
         }
     }//GEN-LAST:event_btnGuardarMouseClicked

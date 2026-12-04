@@ -241,26 +241,36 @@ public class JugadorForm extends javax.swing.JDialog {
     }// </editor-fold>//GEN-END:initComponents
 
     private void btnGuardarMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_btnGuardarMouseClicked
-        Jugador jugador = new  Jugador(
-            tfNombre.getText(),
-            tfTelefono.getText(),
-            tfCorreo.getText(),
-            Integer.parseInt( tfNivel.getText() ),
-            tfCiudad.getText(),
-            Integer.parseInt( tfEdad.getText() )
-        );
+        if(this.jugador == null){
+            //CREAR
+            Jugador nuevoJugador = new Jugador(
+                tfNombre.getText(),
+                tfTelefono.getText(),
+                tfCorreo.getText(),
+                Integer.parseInt(tfNivel.getText()),
+                tfCiudad.getText(),
+                Integer.parseInt(tfEdad.getText())
+            );
 
-        if(this.jugador==null){
-            if( jugadorController.crear(jugador) ){
+            if(jugadorController.crear(nuevoJugador)){
                 this.setVisible(false);
-            }else{
-                JOptionPane.showMessageDialog(this, "Error al algregar el jugador");
+            }else{JOptionPane.showMessageDialog(this,"Error al agregar el jugador");
             }
         }else{
-            if(jugadorController.editar(jugador)){
+            Jugador jugadorEditado = new Jugador(
+                this.jugador.getId(),
+                tfNombre.getText(),
+                tfTelefono.getText(),
+                tfCorreo.getText(),
+                Integer.parseInt(tfNivel.getText()),
+                tfCiudad.getText(),
+                Integer.parseInt(tfEdad.getText())
+            );
+
+            if(jugadorController.editar(jugadorEditado)){
                 this.setVisible(false);
             }else{
-                JOptionPane.showMessageDialog(this, "Error al editar el jugador");
+                JOptionPane.showMessageDialog(this,"Error al editar el jugador");
             }
         }
     }//GEN-LAST:event_btnGuardarMouseClicked

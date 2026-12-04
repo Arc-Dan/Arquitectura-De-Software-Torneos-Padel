@@ -38,7 +38,7 @@ public class ClubModel {
                 + "direccion='"+club.getDireccion()+"'," 
                 + "ciudad='"+club.getCiudad()+"',"
                 + "telefono="+club.getTelefono()+"  "
-                + "WHERE telefono ='"+club.getTelefono()+"' ");
+                + "WHERE id ="+club.getId()+" ");
             return true;    
         } catch (Exception e) {
             return false;
@@ -47,7 +47,7 @@ public class ClubModel {
     
     public boolean eliminar(Club club){
         try {
-          int r=con.query("DELETE FROM clubs where telefono ="+club.getTelefono());
+          int r=con.query("DELETE FROM clubs where id ="+club.getId());
             System.out.println(r);
           return true;
         } catch (Exception e) {
@@ -61,6 +61,7 @@ public class ClubModel {
         try {
             while(rs.next()){ 
                 lista.add(new Club(
+                        rs.getInt("id"),
                         rs.getString("nombre"),
                         rs.getString("direccion"),
                         rs.getString("ciudad"),
@@ -80,6 +81,7 @@ public class ClubModel {
         try {
             rs.next();
             club = new Club(
+                    rs.getInt("id"),
                     rs.getString("nombre"),
                     rs.getString("direccion"),
                     rs.getString("ciudad"),

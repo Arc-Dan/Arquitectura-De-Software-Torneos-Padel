@@ -24,7 +24,7 @@ public class TorneoModel {
     public boolean crear(Torneo torneo){
         try {
             con.query("INSERT INTO torneos(nombre,club_id, fecha,precio, nivel)"
-            + " values ('"+torneo.getNombre()+"','"+torneo.getClub().getId()+"','"+torneo.getFecha()+"','"+torneo.getPrecio()+"','"+torneo.getNivel()+")");
+            + " values ('"+torneo.getNombre()+"','"+torneo.getClub().getId()+"','"+torneo.getFecha()+"','"+torneo.getPrecio()+"','"+torneo.getNivel()+"')");
      return true;
         } catch (Exception e) { 
      return false;       
@@ -32,20 +32,34 @@ public class TorneoModel {
     }
     
     public boolean editar(Torneo torneo){
+        String sql =
+        "UPDATE torneos SET "
+        + "nombre='"+torneo.getNombre()+"',"
+        + "club_id="+torneo.getClub().getId()+","
+        + "fecha='"+torneo.getFecha()+"',"
+        + "precio="+torneo.getPrecio()+","
+        + "nivel="+torneo.getNivel()+" "
+        + "WHERE id="+torneo.getId();
+
+        System.out.println(sql);
+
+        int filas = con.query(sql);
+        System.out.println("ID torneo: " + torneo.getId());
+        System.out.println("Filas afectadas: " + con.query(sql));
+        
         try {
         con.query("UPDATE torneos SET "
                 + "nombre='"+torneo.getNombre()+"',"
-                + "club_id='"+torneo.getClub().getId()+"'," 
-                + "fecha="+torneo.getFecha()+","
-                + "precio='"+torneo.getPrecio()+"',"
-                + "nivel='"+torneo.getNivel()+"'  "
-                + "WHERE id ='"+torneo.getId()+"' ");
+                + "club_id="+torneo.getClub().getId()+"," 
+                + "fecha='"+torneo.getFecha()+"',"
+                + "precio="+torneo.getPrecio()+","
+                + "nivel="+torneo.getNivel()+"  "
+                + "WHERE id ="+torneo.getId()+" ");
             return true;    
         } catch (Exception e) {
+            e.printStackTrace();
             return false;
         }
-        //                + "club='"+torneo.getClub().getId()+"'," 
-
     }
     
     public boolean eliminar(Torneo torneo){
@@ -64,6 +78,7 @@ public class TorneoModel {
             try {
                 while(rs.next()){ 
                     lista.add(new Torneo(
+                            rs.getInt("id"),
                             rs.getString("nombre"),
                             clubController.getForID( rs.getInt("club_id") ),
                             rs.getString("fecha"),

@@ -31,6 +31,7 @@ public class JugadorModel {
     }
     
     public boolean editar(Jugador jugador){
+        System.out.println("Jugador ID: "+jugador.getId());
         try {
         con.query("UPDATE jugadores SET "
                 + "nombre='"+jugador.getNombre()+"',"
@@ -38,7 +39,7 @@ public class JugadorModel {
                 + "nivel="+jugador.getNivel()+","
                 + "ciudad='"+jugador.getCiudad()+"',"
                 + "edad="+jugador.getEdad()+"  "
-                + "WHERE telefono ='"+jugador.getTelefono()+"' ");
+                + "WHERE id ="+jugador.getId()+" ");
             return true;    
         } catch (Exception e) {
             return false;
@@ -47,7 +48,7 @@ public class JugadorModel {
     
     public boolean eliminar(Jugador jugador){
         try {
-          int r=con.query("DELETE FROM jugadores where telefono ="+jugador.getTelefono());
+          int r=con.query("DELETE FROM jugadores where id ="+jugador.getId());
             System.out.println(r);
           return true;
         } catch (Exception e) {
@@ -66,6 +67,7 @@ public class JugadorModel {
                 //por cada registro encontrado en la DB
                 //agrega un new Jugador a la lista vacia
                 lista.add(new Jugador(
+                        rs.getInt("id"),
                         rs.getString("nombre"),
                         rs.getString("telefono"),
                         rs.getString("correo"),
